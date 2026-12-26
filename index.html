@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Английский онлайн с репетитором · взрослые и подростки 14+</title>
+<meta name="description" content="Английский онлайн для взрослых и подростков от 14 лет: разговорный, ОГЭ и ЕГЭ, технический. Уровень C1. Пробный урок 60 минут бесплатно.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Фирменный стиль «Ночной лес», см. brand/brand.md */
+  :root{
+    --bg:#301A0E; --linen:#EADBC8; --forest:#1F3D2B; --latte:#D7B48F; --ink:#1E1410;
+    --sage:#8FAF8A; --caramel:#C69C72; --mute:rgba(234,219,200,.66); --hair:rgba(234,219,200,.14);
+    --font:'Wix Madefor Display',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--font);font-weight:400;color:var(--linen);background:var(--bg);line-height:1.6}
+  a{color:inherit}
+  b,strong{font-weight:400}
+  h1,h2,h3,h4{font-weight:700;color:var(--linen);letter-spacing:-.01em}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+  /* Подпись раздела: карамельная строка с чертой перед ней */
+  .kicker,.gate{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--caramel);margin-bottom:10px}
+  .kicker:before,.gate:before{content:"";width:28px;height:2px;background:var(--caramel);border-radius:2px}
+
+  /* ---------- Шапка ---------- */
+  header.hero{padding:64px 0 170px;position:relative;overflow:hidden;
+    background:radial-gradient(900px 480px at 85% 0%,rgba(31,61,43,.85) 0%,transparent 70%),var(--bg)}
+  .hero h1{font-size:clamp(34px,5.5vw,60px);line-height:1.08;margin:18px 0 18px}
+  .hero h1 em{font-style:normal;color:var(--sage)}
+  .hero p.lead{font-size:18px;max-width:620px;color:var(--mute);margin:0 0 26px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+  .chip{font-size:14px;border:1px solid var(--caramel);color:var(--caramel);padding:5px 14px;border-radius:999px}
+  .btn{display:inline-block;font-weight:600;text-decoration:none;padding:14px 26px;border-radius:12px;background:var(--sage);color:var(--ink);border:0;cursor:pointer;font-size:16px;font-family:var(--font);transition:transform .15s,filter .15s}
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+  .btn.ghost{background:transparent;border:1px solid var(--hair);color:var(--linen);margin-left:8px}
+  .announce{display:inline-flex;align-items:center;gap:10px;background:var(--latte);color:var(--ink);padding:7px 16px;border-radius:999px;font-size:14px;text-decoration:none}
+  .pulse{width:8px;height:8px;border-radius:50%;background:var(--forest);animation:blink 1.6s infinite}
+  @keyframes blink{50%{opacity:.25}}
+
+  section{padding:72px 0}
+  h2{font-size:clamp(26px,3.5vw,38px);margin:0 0 10px;line-height:1.2}
+  .sub{color:var(--mute);margin:0 0 34px;max-width:720px}
+
+  /* Плашка: лесной зелёный, номер-маркер карамелью */
+  .plate,.ticket,.goal,.rule{background:var(--forest);border:1px solid var(--hair);border-radius:18px;color:var(--linen)}
+  .num{display:block;font-size:13px;letter-spacing:.14em;color:var(--caramel);margin-bottom:6px}
+
+  /* ---------- Тарифы ---------- */
+  .tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;margin-top:-120px;position:relative}
+  .ticket{display:flex;flex-direction:column;overflow:hidden;position:relative;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+  .ticket .top{padding:24px 24px 18px}
+  .ticket .cls{font-size:13px;letter-spacing:.14em;color:var(--caramel);text-transform:uppercase}
+  .ticket h3{margin:6px 0 4px;font-size:22px}
+  .ticket .price{font-size:40px;font-weight:700;margin:8px 0 2px;color:var(--caramel)}
+  .ticket .price small{font-size:15px;color:var(--mute);font-weight:400}
+  .ticket ul{margin:12px 0 0;padding-left:18px;font-size:15px}
+  .ticket ul li{margin:5px 0}
+  .ticket ul li::marker{color:var(--sage)}
+  /* Линия отрыва: пунктир с полукруглыми вырезами */
+  .tear{border-top:2px dashed var(--hair);position:relative;margin:0 14px}
+  .tear:before,.tear:after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--bg)}
+  .tear:before{left:-27px}.tear:after{right:-27px}
+  .ticket .stub{padding:14px 24px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto}
+  .stub .code{font-size:13px;color:var(--mute);line-height:1.4}
+  .mini{font-weight:600;text-decoration:none;color:var(--sage);white-space:nowrap}
+  .ticket.best{border:2px solid var(--caramel)}
+  .badge{position:absolute;top:18px;right:18px;font-size:12px;padding:4px 10px;border-radius:999px;background:var(--latte);color:var(--ink)}
+
+  /* ---------- Подход ---------- */
+  .goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .goal{padding:26px}
+  .goal h3{margin:4px 0 10px;font-size:20px}
+  .goal p{margin:0;font-size:15px;color:var(--mute)}
+
+  /* ---------- Расписание ---------- */
+  .board{background:var(--forest);border:1px solid var(--hair);border-radius:18px;padding:22px;overflow-x:auto}
+  .board .bh{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px;margin-bottom:14px;gap:12px;flex-wrap:wrap}
+  .clock{color:var(--linen);font-size:18px;font-weight:600}
+  .tabs{display:inline-flex;background:rgba(0,0,0,.22);border-radius:12px;padding:4px;gap:4px}
+  .tabs button{border:0;background:transparent;font-family:var(--font);font-weight:500;font-size:14px;padding:8px 16px;border-radius:9px;cursor:pointer;color:var(--mute)}
+  .tabs button.on{background:var(--sage);color:var(--ink)}
+  table.dep{width:100%;border-collapse:separate;border-spacing:0 6px;min-width:560px}
+  table.dep th{font-size:11px;color:var(--caramel);text-align:left;font-weight:400;letter-spacing:.14em;padding:0 12px}
+  table.dep td{background:rgba(234,219,200,.05);padding:11px 12px;font-size:15px}
+  table.dep td:first-child{border-radius:10px 0 0 10px}
+  table.dep td:last-child{border-radius:0 10px 10px 0}
+  .flap{display:inline-block;border:1px solid var(--hair);color:var(--linen);padding:2px 8px;border-radius:8px;font-size:14px;font-variant-numeric:tabular-nums}
+  .st-open{color:var(--sage);font-size:14px;white-space:nowrap}
+  .st-off{color:rgba(234,219,200,.35);font-size:14px}
+  .st-open:before{content:"● ";animation:blink 1.6s infinite}
+  .board .note{font-size:13px;color:var(--mute);margin-top:12px}
+  .book-cta{margin-top:24px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  #book-hint{color:var(--mute);font-size:14px}
+  .cal-box{margin-top:16px;border-radius:18px;overflow:hidden;min-height:620px}
+
+  /* ---------- Правила ---------- */
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .rule{padding:24px}
+  .rule h3{margin:4px 0 12px;font-size:19px}
+  .rule p{margin:6px 0;font-size:15px;color:var(--mute)}
+  .rule .row{display:flex;gap:12px;align-items:flex-start;margin:9px 0;font-size:15px;color:var(--mute)}
+  .rule .row b{font-size:12px;min-width:80px;padding:3px 8px;border-radius:999px;border:1px solid var(--caramel);color:var(--caramel);text-align:center;flex-shrink:0;margin-top:2px}
+
+  /* Заметка: латте, тёмный текст по центру */
+  .note-latte,.fine{background:var(--latte);color:var(--ink);border-radius:16px;padding:20px 26px;font-size:15px;text-align:center;margin-top:28px}
+  .fine b{display:block;font-weight:700;font-size:16px;margin-bottom:4px}
+
+  /* ---------- Как начать ---------- */
+  .route{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0}
+  .stop{padding:0 18px 0 0;position:relative}
+  .stop .dot{width:34px;height:34px;border-radius:50%;background:var(--sage);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;margin-bottom:14px;position:relative}
+  .stop:not(:last-child) .dot:after{content:"";position:absolute;left:44px;top:16px;width:calc(100% * 4);max-width:150px;border-top:2px dashed var(--hair)}
+  .stop h4{margin:0 0 6px;font-size:17px}
+  .stop p{margin:0;font-size:14px;color:var(--mute)}
+
+  footer{padding:20px 0 56px}
+  footer .plate{padding:32px}
+  footer .contacts{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+  footer .ttl{font-size:22px;font-weight:700}
+  footer .muted{color:var(--mute);font-size:14px}
+  @media (max-width:640px){.btn.ghost{margin:10px 0 0}.stop{padding-bottom:24px}.stop .dot:after{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="gate">Репетитор английского · онлайн</div>
+    <a class="announce" href="#board"><span class="pulse"></span> Открыта запись на январь · занятия с 7 января</a>
+    <h1>Английский, который<br>пригодится <em>в жизни</em></h1>
+    <p class="lead">Занимаюсь со взрослыми и подростками от 14 лет: разговорный английский, подготовка к ОГЭ и ЕГЭ, технический английский. Мой уровень C1, уроки по 60 минут онлайн. Первый урок бесплатный.</p>
+    <div class="chips">
+      <span class="chip">Разговорный</span><span class="chip">ОГЭ и ЕГЭ</span><span class="chip">Технический</span><span class="chip">Под ваши цели</span>
+    </div>
+    <a class="btn" href="#board">Записаться на пробный урок</a>
+    <a class="btn ghost" href="#rules">Как проходят занятия</a>
+  </div>
+</header>
+
+<!-- ============ ТАРИФЫ-БИЛЕТЫ ============ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="tickets">
+      <article class="ticket free">
+        <span class="badge">бесплатно</span>
+        <div class="top">
+          <div class="cls">Знакомство</div>
+          <h3>Пробный урок</h3>
+          <div class="price">0 ₽ <small>/ 60 минут</small></div>
+          <ul>
+            <li>Полноценный урок, а не 15 минут знакомства</li>
+            <li>Диагностика уровня</li>
+            <li>Вместе ставим цели и план</li>
+            <li>Запись уже открыта, занятия с 7 января</li>
+          </ul>
+        </div>
+        <div class="tear"></div>
+        <div class="stub"><div class="code">Лучший способ<br>познакомиться</div><a class="mini" data-cal="trial" href="#board">Записаться →</a></div>
+      </article>
+
+      <article class="ticket">
+        <div class="top">
+          <div class="cls">Разовое занятие</div>
+          <h3>Один урок</h3>
+          <div class="price">1000 ₽ <small>/ 60 минут</small></div>
+          <ul>
+            <li>Оплата до начала урока</li>
+            <li>Домашка и её разбор включены</li>
+            <li>Вопросы в чате между уроками</li>
+          </ul>
+        </div>
+        <div class="tear"></div>
+        <div class="stub"><div class="code">Удобно, если график<br>плавает</div><a class="mini" data-cal="lesson" href="#board">Записаться →</a></div>
+      </article>
+
+      <article class="ticket best">
+        <span class="badge">−10%</span>
+        <div class="top">
+          <div class="cls">Абонемент на месяц</div>
+          <h3>8 уроков</h3>
+          <div class="price">7200 ₽ <small>· 900 ₽ за урок</small></div>
+          <ul>
+            <li>2 урока в неделю, 4 недели</li>
+            <li>Действует один месяц</li>
+            <li>Оплата вперёд за весь абонемент</li>
+          </ul>
+        </div>
+        <div class="tear"></div>
+        <div class="stub"><div class="code">Для регулярных<br>занятий</div><a class="mini" data-cal="lesson" href="#board">Записаться →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ПОДХОД ============ -->
+<section id="approach">
+  <div class="wrap">
+    <div class="kicker">Индивидуальный подход</div>
+    <h2>Одна программа на всех не работает</h2>
+    <p class="sub">На пробном уроке выясняем, зачем вам английский, и под эту цель строим занятия.</p>
+    <div class="goals">
+      <div class="goal">
+        <span class="num">01</span>
+        <h3>Хочу свободно говорить</h3>
+        <p>Учимся на том, что вам интересно: любимые сериалы, фильмы, музыка, игры. Разбираем живую речь, сленг и шутки, а потом обсуждаем увиденное по-английски.</p>
+      </div>
+      <div class="goal">
+        <span class="num">02</span>
+        <h3>Готовлюсь к ОГЭ или ЕГЭ</h3>
+        <p>Работаем строго по актуальным демоверсиям, кодификаторам и рекомендациям ФИПИ. Разбираем каждый тип заданий, критерии оценки и типичные ошибки.</p>
+      </div>
+      <div class="goal">
+        <span class="num">03</span>
+        <h3>Нужен английский для работы</h3>
+        <p>Например, вы химик и собираетесь работать за рубежом. Погружаемся в терминологию вашей области, читаем профессиональные тексты и подробно разбираем каждое незнакомое слово.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ТАБЛО ============ -->
+<section class="board-sec" id="board">
+  <div class="wrap">
+    <div class="kicker">Расписание</div>
+    <h2>Когда можно заниматься</h2>
+    <p class="sub">Запись открыта на занятия с 7 января. Время показано по вашему часовому поясу, где бы вы ни жили. Свободные часы видны в форме записи: выбираете удобное время и записываетесь сами, без переписки.</p>
+
+    <div class="board">
+      <div class="bh"><span class="tabs"><button class="on" type="button" id="board-title">С 7 января</button></span><span>Сейчас у вас: <span class="clock" id="clock">--:--</span></span></div>
+      <table class="dep">
+        <thead><tr><th>ДЕНЬ</th><th>НАЧАЛО УРОКОВ (ВАШЕ ВРЕМЯ)</th><th>ПО МОСКВЕ</th><th></th></tr></thead>
+        <tbody id="dep-body"></tbody>
+      </table>
+      <div class="note" id="tz-note"></div>
+    </div>
+
+    <div class="book-cta">
+      <a class="btn" id="book-btn" data-cal="trial" href="#" target="_blank" rel="noopener">Пробный урок бесплатно</a>
+      <a class="btn ghost" id="book-btn2" data-cal="lesson" href="#" target="_blank" rel="noopener" style="margin-left:0">Обычный урок</a>
+      <span id="book-hint"></span>
+    </div>
+    <div id="cal-wrap" style="display:none">
+      <div class="tabs" style="margin-top:28px"><button type="button" class="on" id="ct-trial" onclick="showCal('trial')">Пробный урок</button><button type="button" id="ct-lesson" onclick="showCal('lesson')">Обычный урок</button></div>
+      <div id="cal-trial" class="cal-box"></div>
+      <div id="cal-lesson" class="cal-box" style="display:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ПРАВИЛА ============ -->
+<section id="rules">
+  <div class="wrap">
+    <div class="kicker">Правила занятий</div>
+    <h2>Коротко и честно о том, как мы работаем</h2>
+    <p class="sub">Правила одинаковые для всех: так мне проще держать расписание, а вам планировать.</p>
+
+    <div class="rules">
+      <div class="rule">
+        <span class="num">01</span>
+        <h3>Оплата</h3>
+        <p>Разовый урок 1000 ₽, оплата до начала урока.</p>
+        <p>Абонемент 8 уроков за 7200 ₽, оплата вперёд. Действует месяц: 2 урока в неделю на протяжении 4 недель.</p>
+        <p>Пробный урок бесплатный и длится полные 60 минут.</p>
+      </div>
+
+      <div class="rule">
+        <span class="num">02</span>
+        <h3>Отмены и переносы</h3>
+        <div class="row"><b>≥ 24 ч</b><span>Перенос или отмена бесплатно.</span></div>
+        <div class="row"><b>&lt; 24 ч</b><span>Урок сгорает или списывается с абонемента.</span></div>
+        <div class="row"><b>Отменяю я</b><span>Урок переносится или возвращаются деньги, на ваш выбор.</span></div>
+      </div>
+
+      <div class="rule">
+        <span class="num">03</span>
+        <h3>Опоздания</h3>
+        <div class="row"><b>Вы</b><span>Урок заканчивается в обычное время.</span></div>
+        <div class="row"><b>15 мин</b><span>Если вы не пришли и не написали за 15 минут, урок считается проведённым.</span></div>
+        <div class="row"><b>Я</b><span>Добавляю время в конце урока или на следующем.</span></div>
+      </div>
+
+      <div class="rule">
+        <span class="num">04</span>
+        <h3>Домашнее задание</h3>
+        <p>Обязательно для всех. Присылаю файлом после урока, чтобы не тратить на него время занятия.</p>
+        <p>Проверяю до следующего урока, а урок начинаем с разбора: где ошибка и почему, и что получилось хорошо.</p>
+      </div>
+
+      <div class="rule">
+        <span class="num">05</span>
+        <h3>Связь</h3>
+        <p>Telegram или WhatsApp. На связи по будням с 8:00 до 20:00 по Москве.</p>
+        <p>Вопросы по домашке между уроками не просто можно, а нужно задавать: помогу в чате.</p>
+      </div>
+
+      <div class="rule">
+        <span class="num">06</span>
+        <h3>Подросткам 14–17 лет</h3>
+        <p>Оплату и правила занятий согласует родитель.</p>
+        <p>Раз в месяц родитель получает короткий отчёт: что прошли, как идёт домашка, над чем работаем дальше.</p>
+      </div>
+    </div>
+
+    <div class="fine">
+      <b>Честно о результате.</b> Я даю весь нужный материал и объясняю его максимально понятно. Результат зависит от того, насколько вы вовлечены и делаете ли домашние задания, поэтому гарантий результата я не даю.
+    </div>
+  </div>
+</section>
+
+<!-- ============ МАРШРУТ ============ -->
+<section>
+  <div class="wrap">
+    <div class="kicker">Первые шаги</div>
+    <h2>Как начать</h2>
+    <p class="sub">Четыре шага от записи до регулярных занятий.</p>
+    <div class="route">
+      <div class="stop"><div class="dot">1</div><h4>Запись</h4><p>Выбираете свободное время в расписании и записываетесь на пробный урок.</p></div>
+      <div class="stop"><div class="dot">2</div><h4>Пробный урок</h4><p>60 минут: проверяем уровень и ставим цели.</p></div>
+      <div class="stop"><div class="dot">3</div><h4>Формат</h4><p>Выбираете разовые уроки или абонемент и оплачиваете.</p></div>
+      <div class="stop"><div class="dot">4</div><h4>Занятия</h4><p>Уроки, домашка, разбор ошибок и вопросы в чате.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="plate">
+      <div class="kicker">Связь</div>
+      <div class="ttl">Остались вопросы? Напишите.</div>
+      <div class="contacts" id="contacts"></div>
+      <div class="muted">На связи по будням с 8:00 до 20:00 по московскому времени.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================== НАСТРОЙКИ: меняйте только здесь ================== */
+const CONFIG = {
+  // Ссылка на запись в Cal.com, например "https://cal.com/vasha-ssylka".
+  // Пока пусто, кнопка «Забронировать» ведёт в Telegram.
+  calTrial: "https://cal.com/viavasil/trial",    // бесплатный пробный урок
+  calLesson: "https://cal.com/viavasil/lesson",  // обычный урок
+  // Показывать форму записи Cal.com прямо на странице (true) или только кнопкой (false)
+  calInline: true,
+  telegram: "viavasil",   // ник без @
+  whatsapp: "84867322374",   // номер с кодом страны, только цифры
+  // Рабочие дни: 1 = пн ... 7 = вс
+  workDays: [1, 2, 3, 4, 5],
+  // Начало уроков по Москве (последний урок 18:00–19:00 МСК)
+  slotsMsk: ["13:00", "14:00", "15:00", "16:00", "17:00", "18:00"],
+  daysOnBoard: 10,
+  // Первый день занятий: раньше этой даты расписание не показывается
+  bookingStart: "2027-01-07",
+  // Дни без занятий в формате "ГГГГ-ММ-ДД", например праздники
+  daysOff: []
+};
+/* ==================================================================== */
+
+const MSK_OFFSET = 3; // Москва UTC+3 круглый год
+const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+const pad = n => String(n).padStart(2, "0");
+
+function mskToLocal(dateMsk, hhmm) {
+  const [h, m] = hhmm.split(":").map(Number);
+  const d = new Date(Date.UTC(dateMsk.y, dateMsk.mo, dateMsk.d, h - MSK_OFFSET, m));
+  return d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+}
+
+function buildBoard() {
+  const body = document.getElementById("dep-body");
+  let nowMsk = new Date(Date.now() + MSK_OFFSET * 3600e3);
+  const start = new Date(CONFIG.bookingStart + "T00:00:00Z");
+  if (nowMsk < start) nowMsk = start;
+  const t = document.getElementById("board-title");
+  t.textContent = nowMsk.getTime() === start.getTime() ? "С 7 января" : "Ближайшие дни";
+  const wd = ["вс","пн","вт","ср","чт","пт","сб"];
+  let rows = "";
+  for (let i = 0; i < CONFIG.daysOnBoard; i++) {
+    const d = new Date(Date.UTC(nowMsk.getUTCFullYear(), nowMsk.getUTCMonth(), nowMsk.getUTCDate() + i));
+    const dow = d.getUTCDay() === 0 ? 7 : d.getUTCDay();
+    const dm = { y: d.getUTCFullYear(), mo: d.getUTCMonth(), d: d.getUTCDate() };
+    const label = `${pad(dm.d)}.${pad(dm.mo + 1)} ${wd[d.getUTCDay()]}`;
+    const iso = `${dm.y}-${pad(dm.mo + 1)}-${pad(dm.d)}`;
+    if (!CONFIG.workDays.includes(dow) || CONFIG.daysOff.includes(iso)) {
+      rows += `<tr><td>${label}</td><td class="st-off">выходной</td><td class="st-off">—</td><td class="st-off">нет занятий</td></tr>`;
+      continue;
+    }
+    const local = CONFIG.slotsMsk.map(s => `<span class="flap">${mskToLocal(dm, s)}</span>`).join(" ");
+    const first = CONFIG.slotsMsk[0], last = CONFIG.slotsMsk[CONFIG.slotsMsk.length - 1];
+    const [lh] = last.split(":").map(Number);
+    rows += `<tr><td>${label}</td><td>${local}</td><td>${first}–${pad(lh + 1)}:00</td><td class="st-open">есть окна</td></tr>`;
+  }
+  body.innerHTML = rows;
+  document.getElementById("tz-note").textContent =
+    `Ваш часовой пояс: ${tz}. Время пересчитано автоматически. Уже занятые часы в форме записи не показываются.`;
+}
+
+function tick() {
+  document.getElementById("clock").textContent =
+    new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+}
+
+function contacts() {
+  const box = document.getElementById("contacts");
+  const tg = CONFIG.telegram ? `https://t.me/${CONFIG.telegram}` : "";
+  const wa = CONFIG.whatsapp ? `https://wa.me/${CONFIG.whatsapp}` : "";
+  if (tg) box.innerHTML += `<a class="btn" href="${tg}" target="_blank" rel="noopener">Telegram</a>`;
+  if (wa) box.innerHTML += `<a class="btn" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>`;
+  if (!tg && !wa) box.innerHTML = `<span class="muted">(здесь появятся кнопки Telegram и WhatsApp)</span>`;
+
+  const btn = document.getElementById("book-btn"), hint = document.getElementById("book-hint");
+  if (CONFIG.calTrial) {
+    document.querySelectorAll("a[data-cal]").forEach(a => {
+      const url = a.dataset.cal === "trial" ? CONFIG.calTrial : CONFIG.calLesson;
+      if (!url) return;
+      a.href = url; a.target = "_blank"; a.rel = "noopener";
+    });
+    hint.textContent = "Или выберите время прямо здесь, ниже.";
+  } else if (tg || wa) {
+    btn.href = tg || wa;
+    btn.textContent = "Записаться в чате";
+    hint.textContent = "Напишите, какое время с табло вам удобно.";
+  } else {
+    btn.removeAttribute("href");
+    hint.textContent = "Запись скоро откроется.";
+  }
+}
+
+function showCal(which) {
+  ["trial", "lesson"].forEach(k => {
+    document.getElementById("cal-" + k).style.display = k === which ? "block" : "none";
+    document.getElementById("ct-" + k).classList.toggle("on", k === which);
+  });
+}
+
+function calEmbed() {
+  if (!CONFIG.calTrial || !CONFIG.calInline) return;
+  document.getElementById("cal-wrap").style.display = "block";
+  // Официальный код встраивания Cal.com
+  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+  const ui = { theme: "dark", hideEventTypeDetails: false, layout: "month_view",
+    cssVarsPerTheme: { dark: { "cal-brand": "#8FAF8A", "cal-brand-text": "#1E1410" } } };
+  [["trial", CONFIG.calTrial], ["lesson", CONFIG.calLesson]].forEach(([ns, url]) => {
+    if (!url) return;
+    const path = url.replace(/^https?:\/\/(app\.)?cal\.com\//, "");
+    Cal("init", ns, { origin: "https://cal.com" });
+    Cal.ns[ns]("inline", { elementOrSelector: "#cal-" + ns, calLink: path, config: { layout: "month_view", theme: "dark" } });
+    Cal.ns[ns]("ui", ui);
+  });
+}
+
+buildBoard(); tick(); setInterval(tick, 10000); contacts(); calEmbed();
+</script>
+</body>
+</html>
